@@ -387,8 +387,7 @@ static void paulaGenerateSamples(float *fOutL, float *fOutR, int32_t numSamples)
 void resetAudioDithering(void)
 {
 	randSeed = INITIAL_DITHER_SEED;
-	fPrngStateL = 0.0f;
-	fPrngStateR = 0.0f;
+	fPrngStateL = fPrngStateR = 0.0f;
 }
 
 static inline int32_t random32(void)
@@ -411,18 +410,18 @@ static inline void processMixedSamplesAmigaPanning(uint32_t i, int16_t *out)
 	fL *= fMixNormalize;
 	fR *= fMixNormalize;
 
-	// left channel - 1-bit triangular dithering
-	fPrng = (float)random32() * (1.0f / ((float)UINT32_MAX+1.0f)); // -0.5f .. 0.5f
+	// left channel - TPDF dither
+	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fL + fPrng) - fPrngStateL;
 	fPrngStateL = fPrng;
-	out32 = (int32_t)fOut;
+	out32 = (int32_t)roundf(fOut);
 	out[0] = (int16_t)(CLAMP(out32, INT16_MIN, INT16_MAX));
 
-	// right channel - 1-bit triangular dithering
-	fPrng = (float)random32() * (1.0f / ((float)UINT32_MAX+1.0f)); // -0.5f .. 0.5f
+	// right channel - TPDF dither
+	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fR + fPrng) - fPrngStateR;
 	fPrngStateR = fPrng;
-	out32 = (int32_t)fOut;
+	out32 = (int32_t)roundf(fOut);
 	out[1] = (int16_t)(CLAMP(out32, INT16_MIN, INT16_MAX));
 }
 
@@ -446,18 +445,18 @@ static inline void processMixedSamples(uint32_t i, int16_t *out)
 	fL *= fMixNormalize;
 	fR *= fMixNormalize;
 
-	// left channel - 1-bit triangular dithering
-	fPrng = (float)random32() * (1.0f / ((float)UINT32_MAX+1.0f)); // -0.5f .. 0.5f
+	// left channel - TPDF dither
+	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fL + fPrng) - fPrngStateL;
 	fPrngStateL = fPrng;
-	out32 = (int32_t)fOut;
+	out32 = (int32_t)roundf(fOut);
 	out[0] = (int16_t)(CLAMP(out32, INT16_MIN, INT16_MAX));
 
-	// right channel - 1-bit triangular dithering
-	fPrng = (float)random32() * (1.0f / ((float)UINT32_MAX+1.0f)); // -0.5f .. 0.5f
+	// right channel - TPDF dither
+	fPrng = (float)random32() * (float)(1.0 / (UINT32_MAX+1.0)); // -0.5f .. 0.5f
 	fOut = (fR + fPrng) - fPrngStateR;
 	fPrngStateR = fPrng;
-	out32 = (int32_t)fOut;
+	out32 = (int32_t)roundf(fOut);
 	out[1] = (int16_t)(CLAMP(out32, INT16_MIN, INT16_MAX));
 }
 
