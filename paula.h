@@ -12,7 +12,7 @@
 // Read "audiodrivers/how_to_write_drivers.txt"
 #endif
 
-#define BPM_FRAC_BITS 52
+#define BPM_FRAC_BITS 56
 #define BPM_FRAC_SCALE (1ULL << BPM_FRAC_BITS)
 #define BPM_FRAC_MASK (BPM_FRAC_SCALE-1)
 
@@ -22,7 +22,6 @@
 #define AMIGA_PAL_CCK_HZ (AMIGA_PAL_XTAL_HZ / 8.0)
 #define PAULA_PAL_CLK AMIGA_PAL_CCK_HZ
 #define AMIGA_PAL_VBLANK_HZ (AMIGA_PAL_CCK_HZ / (double)(313*227))
-
 
 #define PAULA_VOICES 4
 
